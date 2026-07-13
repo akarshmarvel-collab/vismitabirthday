@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Vismita 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient starfield canvas, sits behind everything -->
+<canvas id="starfield"></canvas>
+
+<!-- Full-screen confetti / fireworks canvas, only active during celebrations -->
+<canvas id="fx-canvas"></canvas>
+
+<!-- Scroll progress indicator -->
+<div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+<!-- Ambient music toggle -->
+<button id="musicToggle" class="music-toggle" aria-label="Play birthday tune">
+  <span class="music-icon">♪</span>
+  <span class="music-label">tune</span>
+</button>
+
+<!-- Section navigation rail (desktop only) -->
+<nav class="nav-rail" id="navRail" aria-label="Section navigation">
+  <a href="#hero" class="nav-dot" data-section="hero" aria-label="Hero"></a>
+  <a href="#cake-section" class="nav-dot" data-section="cake-section" aria-label="Cake"></a>
+  <a href="#letter-section" class="nav-dot" data-section="letter-section" aria-label="Letter"></a>
+  <a href="#gallery-section" class="nav-dot" data-section="gallery-section" aria-label="Gallery"></a>
+  <a href="#memories-section" class="nav-dot" data-section="memories-section" aria-label="Memories"></a>
+  <a href="#sky-section" class="nav-dot" data-section="sky-section" aria-label="Wish sky"></a>
+  <a href="#finale-section" class="nav-dot" data-section="finale-section" aria-label="Finale"></a>
+</nav>
+
+<!-- Back to top -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="hero">
+    <div class="fairy-lights" aria-hidden="true">
+      <div class="bulb" style="--i:0"></div><div class="bulb" style="--i:1"></div>
+      <div class="bulb" style="--i:2"></div><div class="bulb" style="--i:3"></div>
+      <div class="bulb" style="--i:4"></div><div class="bulb" style="--i:5"></div>
+      <div class="bulb" style="--i:6"></div><div class="bulb" style="--i:7"></div>
+      <div class="bulb" style="--i:8"></div><div class="bulb" style="--i:9"></div>
+      <div class="bulb" style="--i:10"></div><div class="bulb" style="--i:11"></div>
+    </div>
+
+    <div class="balloons" aria-hidden="true">
+      <span class="balloon b1"></span>
+      <span class="balloon b2"></span>
+      <span class="balloon b3"></span>
+      <span class="balloon b4"></span>
+      <span class="balloon b5"></span>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">a little something for</p>
+      <h1 class="hero-title">
+        <span class="line">Happy</span>
+        <span class="line line-accent">Birthday</span>
+        <span class="line name">Vismita</span>
+      </h1>
+      <p class="hero-sub">Another trip around the sun for someone who makes every day a little brighter. Today is entirely yours — so let's celebrate it properly.</p>
+      <button class="scroll-cue" id="scrollCue">
+        <span>begin the celebration</span>
+        <svg width="18" height="26" viewBox="0 0 18 26" fill="none"><rect x="1" y="1" width="16" height="24" rx="8" stroke="currentColor" stroke-width="1.5"/><circle class="cue-dot" cx="9" cy="8" r="2.5" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== CAKE / CANDLES ===================== -->
+  <section class="cake-section" id="cake-section">
+    <p class="section-eyebrow reveal">the main event</p>
+    <h2 class="section-title reveal">Make a wish, Vismita</h2>
+    <p class="section-copy reveal">Every candle is holding a little bit of magic. Tap each one to blow it out — once they're all dark, your wish takes flight.</p>
+
+    <div class="cake-wrap reveal">
+      <div class="cake" id="cake">
+        <div class="candles" id="candles">
+          <div class="candle" data-lit="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="stick"></div>
+          </div>
+          <div class="candle" data-lit="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="stick"></div>
+          </div>
+          <div class="candle" data-lit="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="stick"></div>
+          </div>
+          <div class="candle" data-lit="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="stick"></div>
+          </div>
+          <div class="candle" data-lit="true">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="stick"></div>
+          </div>
+        </div>
+        <div class="cake-tier tier-top">
+          <div class="frosting-drip"></div>
+        </div>
+        <div class="cake-tier tier-bottom">
+          <div class="frosting-drip"></div>
+        </div>
+        <div class="plate"></div>
+      </div>
+      <p class="cake-hint" id="cakeHint">5 candles left to blow out</p>
+    </div>
+
+    <div class="wish-reveal" id="wishReveal">
+      <p class="wish-emoji">✨</p>
+      <p class="wish-text">Wish sent to the universe. Here's to it coming true, Vismita.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LETTER ===================== -->
+  <section class="letter-section" id="letter-section">
+    <p class="section-eyebrow reveal">from us, to you</p>
+    <h2 class="section-title reveal">A little letter</h2>
+    <p class="section-copy reveal">It's sealed — go on, open it.</p>
+
+    <div class="envelope-wrap reveal">
+      <button class="envelope" id="envelope" aria-expanded="false" aria-label="Open the letter">
+        <div class="envelope-back"></div>
+        <div class="letter-paper" id="letterPaper">
+          <p class="letter-greeting">Dear Vismita,</p>
+          <p class="letter-body">Happy birthday to someone whose kindness, laughter, and spark make every room better just by being in it. I hope this year hands you everything you've been quietly hoping for — and a few wonderful surprises you didn't even know to ask for.</p>
+          <p class="letter-body">May you keep chasing the things that light you up, stay just as fearless, and never lose that way you have of making people feel seen.</p>
+          <p class="letter-signoff">With so much love,<br>Your people 💛</p>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">V</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTO GALLERY ===================== -->
+  <section class="gallery-section" id="gallery-section">
+    <p class="section-eyebrow reveal">memory lane</p>
+    <h2 class="section-title reveal">A few frames of you</h2>
+    <p class="section-copy reveal">Tap a polaroid to look closer. Drop your own photos in anytime — just swap the image sources in the code, each one is marked with a comment.</p>
+
+    <div class="polaroid-grid">
+      <!-- PHOTO 1: put a file named exactly "photo1.jpg" in the /photos folder — it will appear here automatically -->
+      <button class="polaroid reveal" data-caption="Birthday girl, always" style="--tilt:-4deg">
+        <span class="polaroid-photo ph-1"><img src="photos/photo1.jpg" alt="Birthday girl, always" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">🎂</span></span>
+        <span class="polaroid-caption">Birthday girl, always</span>
+      </button>
+      <!-- PHOTO 2 -->
+      <button class="polaroid reveal" data-caption="The squad, complete" style="--tilt:3deg">
+        <span class="polaroid-photo ph-2"><img src="photos/photo2.jpg" alt="The squad, complete" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">🥳</span></span>
+        <span class="polaroid-caption">The squad, complete</span>
+      </button>
+      <!-- PHOTO 3 -->
+      <button class="polaroid reveal" data-caption="That one unforgettable trip" style="--tilt:-2deg">
+        <span class="polaroid-photo ph-3"><img src="photos/photo3.jpg" alt="That one unforgettable trip" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">🌍</span></span>
+        <span class="polaroid-caption">That one unforgettable trip</span>
+      </button>
+      <!-- PHOTO 4 -->
+      <button class="polaroid reveal" data-caption="Laughing about nothing" style="--tilt:5deg">
+        <span class="polaroid-photo ph-4"><img src="photos/photo4.jpg" alt="Laughing about nothing" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">😂</span></span>
+        <span class="polaroid-caption">Laughing about nothing</span>
+      </button>
+      <!-- PHOTO 5 -->
+      <button class="polaroid reveal" data-caption="Just being effortlessly you" style="--tilt:-5deg">
+        <span class="polaroid-photo ph-5"><img src="photos/photo5.jpg" alt="Just being effortlessly you" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">🌸</span></span>
+        <span class="polaroid-caption">Just being effortlessly you</span>
+      </button>
+      <!-- PHOTO 6 -->
+      <button class="polaroid reveal" data-caption="This one's a favorite" style="--tilt:2deg">
+        <span class="polaroid-photo ph-6"><img src="photos/photo6.jpg" alt="This one's a favorite" onerror="this.remove(); this.parentElement.querySelector('.ph-icon').style.display='inline-block';"><span class="ph-icon" style="display:none">💫</span></span>
+        <span class="polaroid-caption">This one's a favorite</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== MEMORY CARDS ===================== -->
+  <section class="memories-section" id="memories-section">
+    <p class="section-eyebrow reveal">reasons we celebrate you</p>
+    <h2 class="section-title reveal">A few of your superpowers</h2>
+    <p class="section-copy reveal">Tap a card to flip it.</p>
+
+    <div class="cards-grid">
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">😄</span><span>The laugh</span></div>
+          <div class="flip-back">The one that's instantly recognizable across a crowded room — and somehow always contagious.</div>
+        </div>
+      </button>
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">💛</span><span>The warmth</span></div>
+          <div class="flip-back">You have a way of making people feel like they matter, without even trying.</div>
+        </div>
+      </button>
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">🚀</span><span>The drive</span></div>
+          <div class="flip-back">Whatever you set your mind to, you go after it fully. It's genuinely inspiring to watch.</div>
+        </div>
+      </button>
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">🎨</span><span>The spark</span></div>
+          <div class="flip-back">Your take on things is always a little unexpected, and always makes everything more interesting.</div>
+        </div>
+      </button>
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">🫂</span><span>The loyalty</span></div>
+          <div class="flip-back">The kind of person who shows up — every single time, no questions asked.</div>
+        </div>
+      </button>
+      <button class="flip-card reveal" data-flip>
+        <div class="flip-inner">
+          <div class="flip-front"><span class="flip-icon">🌙</span><span>The dreamer</span></div>
+          <div class="flip-back">Big dreams, bigger heart. Here's to another year of chasing both.</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== WISH SKY ===================== -->
+  <section class="sky-section" id="sky-section">
+    <p class="section-eyebrow reveal">one more wish</p>
+    <h2 class="section-title reveal">Tap the sky</h2>
+    <p class="section-copy reveal">Every tap sends up a shooting star carrying a little wish for you.</p>
+    <div class="sky-canvas-wrap reveal">
+      <canvas id="skyCanvas"></canvas>
+      <p class="sky-hint" id="skyHint">tap anywhere above ✦</p>
+    </div>
+  </section>
+
+  <!-- ===================== FINALE ===================== -->
+  <section class="finale-section" id="finale-section">
+    <div class="finale-glow" aria-hidden="true"></div>
+    <p class="section-eyebrow reveal">last thing</p>
+    <h2 class="finale-title reveal">Happy Birthday, Vismita</h2>
+    <p class="finale-copy reveal">May this year be as wonderful as you are. Go celebrate — you've earned it.</p>
+    <button class="celebrate-btn reveal" id="celebrateBtn">Celebrate again 🎉</button>
+    <p class="finale-signature reveal">Made with 💛, just for you.</p>
+    <p class="finale-credit reveal">— crafted by Sai Akarsh</p>
+  </section>
+
+</main>
+
+<!-- Lightbox overlay for photo gallery -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+  <div class="lightbox-frame">
+    <span class="lightbox-photo" id="lightboxPhoto"></span>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
